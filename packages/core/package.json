@@ -1,0 +1,44 @@
+{
+  "name": "@vex-ui/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.umd.cjs",
+  "module": "./dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.umd.cjs"
+    }
+  },
+  "scripts": {
+    "taze": "taze"
+  },
+  "dependencies": {
+    "@vueuse/core": "^15.0.0",
+    "focus-trap": "^8.2.4",
+    "lucide-vue-next": "^0.544.0",
+    "motion-v": "^2.12.0",
+    "v-float": "^0.15.1",
+    "vue": "^3.5.45"
+  },
+  "devDependencies": {
+    "@tsconfig/node22": "^22.0.7",
+    "@types/node": "^26.6.6",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "@vitejs/plugin-vue-jsx": "^5.1.6",
+    "@vitest/browser-playwright": "5.1.1",
+    "@vue/tsconfig": "^0.9.1",
+    "happy-dom": "^21.0.4",
+    "npm-run-all2": "^9.0.4",
+    "playwright": "1.63.0",
+    "taze": "^21.3.0",
+    "typescript": "~6.0.2",
+    "vite": "catalog:",
+    "vite-plugin-vue-devtools": "^8.2.1",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:",
+    "vitest-browser-vue": "^3.1.0",
+    "vue-tsc": "^3.3.14"
+  }
+}

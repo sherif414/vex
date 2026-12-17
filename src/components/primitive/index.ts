@@ -1,1 +1,0 @@
-export { Primitive } from "./Primitive"

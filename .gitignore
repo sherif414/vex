@@ -33,3 +33,4 @@ playground
 *.sw?
 
 *.tsbuildinfo
+.vitest/

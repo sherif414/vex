@@ -1,43 +1,30 @@
-/// <reference types="vitest/config" />
-import { URL, fileURLToPath } from "node:url"
+import { defineConfig } from "vite-plus"
 
-import { resolve } from "node:path"
-import vue from "@vitejs/plugin-vue"
-import vueJsx from "@vitejs/plugin-vue-jsx"
-import Unocss from "unocss/vite"
-import { defineConfig } from "vite"
-// import { presetIcons } from "@unocss/preset-icons"
-import DevTools from "vite-plugin-vue-devtools"
-
-// https://vite.dev/config/
 export default defineConfig({
-  plugins: [vue(), vueJsx(), Unocss(), DevTools()],
-  build: {
-    lib: {
-      entry: resolve(__dirname, "src/index.ts"),
-      name: "VexUI",
-      fileName: "index",
-    },
-    rollupOptions: {
-      external: ["vue"],
-      output: {
-        globals: {
-          vue: "Vue",
-        },
-      },
-    },
+  defaultPackage: { dev: "./apps/playground", build: "./packages/core" },
+  staged: {
+    "*": "vp check --fix",
   },
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-    },
+  lint: {
+    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
+    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+    options: { typeAware: true, typeCheck: true },
   },
-  test: {
-    globals: true,
-    environment: "happy-dom",
-    coverage: {
-      reporter: ["text", "json", "html"],
+  fmt: {
+    semi: false,
+    tabWidth: 2,
+    printWidth: 100,
+    singleQuote: false,
+    trailingComma: "all",
+    bracketSpacing: true,
+    arrowParens: "always",
+    bracketSameLine: false,
+    sortPackageJson: false,
+    ignorePatterns: [".vitepress", "node_modules"],
+    sortImports: true,
+    jsdoc: {
+      commentLineStrategy: "multiline",
+      descriptionWithDot: true,
     },
-    include: ["src/**/*.{test,spec}.{js,ts,jsx,tsx}"],
   },
 })
